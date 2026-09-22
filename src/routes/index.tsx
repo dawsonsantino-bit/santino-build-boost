@@ -30,6 +30,37 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [mode, setMode] = useState<"demo" | "quote">("demo");
+  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    company: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const subject =
+      mode === "demo"
+        ? `[SantinoTech] Demo request — ${form.name}`
+        : `[SantinoTech] Quote request — ${form.name}`;
+    const body = [
+      `Type: ${mode === "demo" ? "Demo request" : "Quote request"}`,
+      `Name: ${form.name}`,
+      `Company: ${form.company || "—"}`,
+      `Phone: ${form.phone || "—"}`,
+      `Email: ${form.email}`,
+      "",
+      form.message || "",
+    ].join("\n");
+    window.location.href = `mailto:dawson.santino@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  }
+
   return (
     <div className="min-h-screen bg-ink text-white font-sans antialiased selection:bg-amber selection:text-ink">
       {/* NAV */}
