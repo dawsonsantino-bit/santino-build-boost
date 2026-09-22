@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -324,15 +325,16 @@ function Index() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* CTA + CONTACT FORM */}
       <section id="contact" className="bg-amber">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 lg:py-24">
-          <div className="max-w-[40ch]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12">
+          {/* Left: pitch + direct contact */}
+          <div>
             <p className="font-mono text-[12px] text-ink/70 mb-3">/ 05 — START</p>
-            <h2 className="font-display font-semibold text-ink text-4xl sm:text-5xl leading-none tracking-tight text-balance">
+            <h2 className="font-display font-semibold text-ink text-4xl sm:text-5xl leading-none tracking-tight text-balance max-w-[18ch]">
               Ready to build the CRM your crews deserve?
             </h2>
-            <p className="mt-5 font-sans text-base sm:text-lg text-ink/80 leading-relaxed text-pretty">
+            <p className="mt-5 font-sans text-base sm:text-lg text-ink/80 leading-relaxed text-pretty max-w-[46ch]">
               Book a demo or request a quote. We'll map your workflow and show you the system in a week.
             </p>
             <div className="mt-7 flex flex-col gap-2 font-mono text-sm">
@@ -344,19 +346,101 @@ function Index() {
               </a>
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="mailto:dawson.santino@gmail.com"
-                className="font-mono text-sm font-medium bg-ink text-white px-6 py-3 rounded-[min(1vw,10px)] hover:bg-ink/90 transition-colors"
+              <button
+                type="button"
+                onClick={() => setMode("demo")}
+                className="font-mono text-sm font-medium bg-ink text-white px-6 py-3 rounded-[10px] hover:bg-ink/90 transition-colors"
               >
                 Book a demo
-              </a>
-              <a
-                href="tel:+14695454459"
-                className="font-mono text-sm font-medium text-ink px-6 py-3 rounded-[min(1vw,10px)] border border-ink/40 hover:border-ink transition-colors"
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("quote")}
+                className="font-mono text-sm font-medium text-ink px-6 py-3 rounded-[10px] border border-ink/40 hover:border-ink transition-colors"
               >
                 Get a quote
-              </a>
+              </button>
             </div>
+          </div>
+
+          {/* Right: working form */}
+          <div id="contact-form" className="rounded-2xl bg-ink p-6 sm:p-8 text-white scroll-mt-20">
+            <div className="flex items-center justify-between mb-5">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-concrete">
+                {mode === "demo" ? "Demo request" : "Quote request"}
+              </span>
+              <span className="font-mono text-[11px] text-amber">santinotech.net</span>
+            </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-concrete">Name</span>
+                  <input
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="mt-1.5 w-full rounded-[10px] bg-panel border border-line px-3 py-2.5 font-sans text-sm text-white placeholder:text-concrete/50 focus:outline-none focus:border-amber"
+                    placeholder="Dale Merritt"
+                  />
+                </label>
+                <label className="block">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-concrete">Company</span>
+                  <input
+                    value={form.company}
+                    onChange={(e) => setForm({ ...form, company: e.target.value })}
+                    className="mt-1.5 w-full rounded-[10px] bg-panel border border-line px-3 py-2.5 font-sans text-sm text-white placeholder:text-concrete/50 focus:outline-none focus:border-amber"
+                    placeholder="Merritt & Sons Builders"
+                  />
+                </label>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className="block">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-concrete">Phone</span>
+                  <input
+                    type="tel"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="mt-1.5 w-full rounded-[10px] bg-panel border border-line px-3 py-2.5 font-sans text-sm text-white placeholder:text-concrete/50 focus:outline-none focus:border-amber"
+                    placeholder="469-555-0123"
+                  />
+                </label>
+                <label className="block">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-concrete">Email</span>
+                  <input
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="mt-1.5 w-full rounded-[10px] bg-panel border border-line px-3 py-2.5 font-sans text-sm text-white placeholder:text-concrete/50 focus:outline-none focus:border-amber"
+                    placeholder="you@company.com"
+                  />
+                </label>
+              </div>
+              <label className="block">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-concrete">
+                  {mode === "demo" ? "What do you want to see in the demo?" : "Tell us about the project"}
+                </span>
+                <textarea
+                  rows={4}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className="mt-1.5 w-full rounded-[10px] bg-panel border border-line px-3 py-2.5 font-sans text-sm text-white placeholder:text-concrete/50 focus:outline-none focus:border-amber resize-none"
+                  placeholder="Crew tracking, quoting, invoices…"
+                />
+              </label>
+              {sent ? (
+                <div className="rounded-[10px] bg-amber/15 border border-amber/40 px-4 py-3 font-mono text-[13px] text-amber">
+                  Your email app should now be open with the details pre-filled. Hit send and we'll be in touch within a day.
+                </div>
+              ) : (
+                <button
+                  type="submit"
+                  className="w-full font-mono text-sm font-medium bg-amber text-ink px-6 py-3 rounded-[10px] hover:bg-amber/90 transition-colors"
+                >
+                  {mode === "demo" ? "Send demo request" : "Send quote request"}
+                </button>
+              )}
+            </form>
           </div>
         </div>
       </section>
