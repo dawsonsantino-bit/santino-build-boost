@@ -376,7 +376,7 @@ function Index() {
             <div className="font-mono text-[13px] text-concrete">
               <a href="https://santinotech.net" className="hover:text-white transition-colors">santinotech.net</a>
               <span className="mx-3 text-line">/</span>
-              <a href="mailto:hello@santinotech.net" className="hover:text-white transition-colors">hello@santinotech.net</a>
+              <a href="mailto:dawson.santino@gmail.com" className="hover:text-white transition-colors">dawson.santino@gmail.com</a>
             </div>
           </div>
           <div className="mt-8 pt-6 border-t border-line flex flex-col sm:flex-row justify-between gap-2 font-mono text-[11px] text-concrete">
