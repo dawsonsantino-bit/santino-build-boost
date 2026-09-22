@@ -39,7 +39,7 @@ function Index() {
               ST
             </div>
             <span className="font-display font-semibold text-lg tracking-tight text-white">
-              Santo<span className="text-amber">Tech</span>
+              Santino<span className="text-amber">Tech</span>
             </span>
           </div>
           <nav className="hidden md:flex items-center gap-8 font-mono text-[13px] text-concrete">
@@ -335,15 +335,23 @@ function Index() {
             <p className="mt-5 font-sans text-base sm:text-lg text-ink/80 leading-relaxed text-pretty">
               Book a demo or request a quote. We'll map your workflow and show you the system in a week.
             </p>
+            <div className="mt-7 flex flex-col gap-2 font-mono text-sm">
+              <a href="tel:+14695454459" className="inline-flex items-center gap-2 text-ink font-semibold text-lg tracking-tight hover:underline">
+                <span className="size-2 bg-ink rounded-full" /> 469-545-4459
+              </a>
+              <a href="mailto:dawson.santino@gmail.com" className="inline-flex items-center gap-2 text-ink/90 hover:text-ink hover:underline">
+                <span className="size-2 bg-ink/60 rounded-full" /> dawson.santino@gmail.com
+              </a>
+            </div>
             <div className="mt-8 flex flex-wrap gap-4">
               <a
-                href="mailto:hello@santinotech.net"
+                href="mailto:dawson.santino@gmail.com"
                 className="font-mono text-sm font-medium bg-ink text-white px-6 py-3 rounded-[min(1vw,10px)] hover:bg-ink/90 transition-colors"
               >
                 Book a demo
               </a>
               <a
-                href="mailto:hello@santinotech.net"
+                href="tel:+14695454459"
                 className="font-mono text-sm font-medium text-ink px-6 py-3 rounded-[min(1vw,10px)] border border-ink/40 hover:border-ink transition-colors"
               >
                 Get a quote
@@ -362,13 +370,13 @@ function Index() {
                 ST
               </div>
               <span className="font-display font-semibold text-lg tracking-tight text-white">
-                Santo<span className="text-amber">Tech</span>
+                Santino<span className="text-amber">Tech</span>
               </span>
             </div>
             <div className="font-mono text-[13px] text-concrete">
               <a href="https://santinotech.net" className="hover:text-white transition-colors">santinotech.net</a>
               <span className="mx-3 text-line">/</span>
-              <a href="mailto:hello@santinotech.net" className="hover:text-white transition-colors">hello@santinotech.net</a>
+              <a href="mailto:dawson.santino@gmail.com" className="hover:text-white transition-colors">dawson.santino@gmail.com</a>
             </div>
           </div>
           <div className="mt-8 pt-6 border-t border-line flex flex-col sm:flex-row justify-between gap-2 font-mono text-[11px] text-concrete">
