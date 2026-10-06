@@ -40,6 +40,14 @@ function Index() {
     message: "",
   });
 
+  function openForm(m: "demo" | "quote") {
+    setMode(m);
+    setSent(false);
+    const el = document.getElementById("contact-form");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => document.getElementById("contact-name")?.focus({ preventScroll: true }), 500);
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const subject =
@@ -55,9 +63,16 @@ function Index() {
       "",
       form.message || "",
     ].join("\n");
-    window.location.href = `mailto:dawson.santino@gmail.com?subject=${encodeURIComponent(
+    const url = `mailto:dawson.santino@gmail.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
     setSent(true);
   }
 
@@ -82,13 +97,15 @@ function Index() {
           </nav>
           <div className="flex items-center gap-3">
             <a
-              href="#contact"
+              href="#contact-form"
+              onClick={(e) => { e.preventDefault(); openForm("quote"); }}
               className="hidden sm:inline font-mono text-[13px] text-concrete hover:text-white transition-colors"
             >
               Get a quote
             </a>
             <a
-              href="#contact"
+              href="#contact-form"
+              onClick={(e) => { e.preventDefault(); openForm("demo"); }}
               className="font-mono text-[13px] font-medium bg-amber text-ink px-4 py-2 rounded-[min(1vw,8px)] hover:bg-amber/90 transition-colors"
             >
               Book a demo
@@ -120,7 +137,8 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href="#contact"
+                href="#contact-form"
+                onClick={(e) => { e.preventDefault(); openForm("demo"); }}
                 className="font-mono text-sm font-medium bg-amber text-ink px-6 py-3 rounded-[min(1vw,10px)] hover:bg-amber/90 transition-colors"
               >
                 Book a demo
@@ -379,14 +397,14 @@ function Index() {
             <div className="mt-8 flex flex-wrap gap-4">
               <button
                 type="button"
-                onClick={() => setMode("demo")}
+                onClick={() => openForm("demo")}
                 className="font-mono text-sm font-medium bg-ink text-white px-6 py-3 rounded-[10px] hover:bg-ink/90 transition-colors"
               >
                 Book a demo
               </button>
               <button
                 type="button"
-                onClick={() => setMode("quote")}
+                onClick={() => openForm("quote")}
                 className="font-mono text-sm font-medium text-ink px-6 py-3 rounded-[10px] border border-ink/40 hover:border-ink transition-colors"
               >
                 Get a quote
@@ -407,6 +425,7 @@ function Index() {
                 <label className="block">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-concrete">Name</span>
                   <input
+                    id="contact-name"
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -461,7 +480,7 @@ function Index() {
               </label>
               {sent ? (
                 <div className="rounded-[10px] bg-amber/15 border border-amber/40 px-4 py-3 font-mono text-[13px] text-amber">
-                  Your email app should now be open with the details pre-filled. Hit send and we'll be in touch within a day.
+                  Your email app should now be open with the details pre-filled. Hit send and we'll be in touch within a day. If nothing opened, call or text 469-545-4459 or email dawson.santino@gmail.com.
                 </div>
               ) : (
                 <button
