@@ -48,32 +48,41 @@ function Index() {
     setTimeout(() => document.getElementById("contact-name")?.focus({ preventScroll: true }), 500);
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const subject =
-      mode === "demo"
-        ? `[SantinoTech] Demo request — ${form.name}`
-        : `[SantinoTech] Quote request — ${form.name}`;
-    const body = [
-      `Type: ${mode === "demo" ? "Demo request" : "Quote request"}`,
-      `Name: ${form.name}`,
-      `Company: ${form.company || "—"}`,
-      `Phone: ${form.phone || "—"}`,
-      `Email: ${form.email}`,
-      "",
-      form.message || "",
-    ].join("\n");
-    const url = `mailto:dawson.santino@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    const a = document.createElement("a");
-    a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setSent(true);
+    if (sending) return;
+    setSending(true);
+    setError(false);
+    const type = mode === "demo" ? "Demo request" : "Quote request";
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/dawson.santino@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `[SantinoTech] ${type} — ${form.name}`,
+          _template: "table",
+          _captcha: "false",
+          _replyto: form.email,
+          Type: type,
+          Name: form.name,
+          Company: form.company || "—",
+          Phone: form.phone || "—",
+          Email: form.email,
+          Message: form.message || "—",
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === "false" || json.success === false) throw new Error("send failed");
+      setSent(true);
+      setForm({ name: "", company: "", phone: "", email: "", message: "" });
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -480,15 +489,23 @@ function Index() {
               </label>
               {sent ? (
                 <div className="rounded-[10px] bg-amber/15 border border-amber/40 px-4 py-3 font-mono text-[13px] text-amber">
-                  Your email app should now be open with the details pre-filled. Hit send and we'll be in touch within a day. If nothing opened, call or text 469-545-4459 or email dawson.santino@gmail.com.
+                  Request sent. We'll be in touch within a day — or call/text 469-545-4459 anytime.
                 </div>
               ) : (
+                <>
+                {error && (
+                  <div className="rounded-[10px] bg-destructive/15 border border-destructive/40 px-4 py-3 font-mono text-[13px] text-white">
+                    Couldn't send right now. Please call or text 469-545-4459 or email dawson.santino@gmail.com.
+                  </div>
+                )}
                 <button
                   type="submit"
+                  disabled={sending}
                   className="w-full font-mono text-sm font-medium bg-amber text-ink px-6 py-3 rounded-[10px] hover:bg-amber/90 transition-colors"
                 >
-                  {mode === "demo" ? "Send demo request" : "Send quote request"}
+                  {sending ? "Sending…" : mode === "demo" ? "Send demo request" : "Send quote request"}
                 </button>
+                </>
               )}
             </form>
           </div>
